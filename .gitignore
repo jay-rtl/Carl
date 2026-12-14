@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.deploy/
+docs/screenshots/
+docs/lighthouse-*.html
+docs/lighthouse-*.json
+.env
+.env.*
+!.env.example

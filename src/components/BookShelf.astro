@@ -1,0 +1,36 @@
+---
+import { books } from '../data/site';
+import BookCover from './BookCover.astro';
+import Arrow from './Arrow.astro';
+interface Props {
+  all?: boolean;
+}
+const { all = false } = Astro.props;
+---
+
+<div class:list={['bookshelf', { 'bookshelf-all': all }]}>
+  {(all ? books : books.slice(0, 4)).map((book) => (
+    <article
+      class="book-item"
+      data-reveal
+      data-filter-item
+      data-category={book.genre.toLowerCase()}
+      data-search={`${book.title} ${book.author} ${book.genre}`.toLowerCase()}
+    >
+      <a class="book-display" href={`/book-${book.slug}/`}>
+        <span class="sr-only">
+          {book.title} by {book.author} —{' '}
+        </span>
+        <BookCover book={book} />
+        <span class="book-hover">
+          Open the book <Arrow />
+        </span>
+      </a>
+      <p class="book-author">{book.author}</p>
+      <h3>
+        <a href={`/book-${book.slug}/`}>{book.title}</a>
+      </h3>
+      <p class="book-note">{book.note}</p>
+    </article>
+  ))}
+</div>

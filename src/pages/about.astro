@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Arrow from '../components/Arrow.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+---
+
+<Layout
+  title="About"
+  description="Meet the perspective behind Carl Perez: attentive reading, constructive editorial conversation, and a commitment to the person behind the manuscript."
+  image="/images/portrait-1200.webp"
+>
+  <PageHero
+    eyebrow="ABOUT / THE PERSON BEHIND THE PAGES"
+    title="A literary mind."
+    emphasis="A personal commitment."
+    description="Stories begin with a voice. A working relationship begins with someone willing to listen."
+  />
+  <section class="section wrap two-column">
+    <figure class="portrait-editorial" data-reveal>
+      <Photo name="portrait" alt="Carl Perez smiling in a warmly lit professional office" eager />
+      <figcaption>
+        <span>CARL PEREZ</span>
+        <span>INDEPENDENT LITERARY AGENT</span>
+      </figcaption>
+    </figure>
+    <div class="prose" data-reveal>
+      <p class="eyebrow">A NOTE OF INTRODUCTION</p>
+      <h2>
+        Curiosity is
+        <br />
+        <em>a good place to begin.</em>
+      </h2>
+      <p class="lead">
+        I am interested in the moment a story makes a familiar world feel newly visible.
+      </p>
+      <p>
+        I come to a manuscript as a close reader and a conversation partner. I am drawn to
+        character-led fiction, narrative nonfiction, and personal writing that connects an
+        individual experience with a wider question.
+      </p>
+      <p>
+        The work begins with understanding an author’s intention. What is the book trying to
+        discover? Who might recognize something of themselves in it? What would help the manuscript
+        communicate more clearly without smoothing away its character?
+      </p>
+      <p>
+        That perspective shapes the way I think about careful reading, direct feedback, and a
+        publishing conversation grounded in the work itself.
+      </p>
+      <p class="signature">Carl Perez</p>
+    </div>
+  </section>
+  <section class="section dark-section">
+    <div class="wrap two-column">
+      <div data-reveal>
+        <p class="eyebrow">THE LITERARY PHILOSOPHY</p>
+        <h2>
+          Protect the voice.
+          <br />
+          Deepen the work.
+          <br />
+          <em>Keep looking outward.</em>
+        </h2>
+      </div>
+      <div data-reveal>
+        <p class="lead" style="color:var(--paper)">
+          A manuscript is an invitation into another person’s way of seeing.
+        </p>
+        <p style="color:#b8b8af;font-size:13px">
+          Editorial care makes that invitation more precise. Strategy considers how it might reach
+          the people most ready to receive it. The two conversations strengthen each other when the
+          author’s intention stays at the center.
+        </p>
+        <a href="/approach/" class="text-link" style="margin-top:23px">
+          The thinking behind the work <Arrow diagonal />
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section wrap two-column">
+    <div class="prose" data-reveal>
+      <p class="eyebrow">THE AUTHOR COMMITMENT</p>
+      <h2>
+        Good work grows
+        <br />
+        <em>in good conversation.</em>
+      </h2>
+      <p>
+        A useful partnership should make space for questions, disagreement, and the time it takes to
+        understand a difficult creative decision.
+      </p>
+      <ul class="values-list">
+        <li>
+          <span>01</span>
+          <div>
+            <h3>Read with attention</h3>
+            <p>Understand the manuscript’s own ambitions before suggesting how it might change.</p>
+          </div>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <h3>Speak with clarity</h3>
+            <p>Explain the reasoning behind feedback and the practical meaning of the next step.</p>
+          </div>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <h3>Think beyond one book</h3>
+            <p>Keep the writer’s developing interests and longer creative life in view.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <figure data-reveal>
+      <Photo name="library" alt="An expansive library with bookshelves and warm reading lights" />
+      <figcaption class="image-caption">THE READING LIFE / AN OPEN-ENDED EDUCATION</figcaption>
+    </figure>
+  </section>
+  <ContactCTA />
+</Layout>

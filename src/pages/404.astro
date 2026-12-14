@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+---
+
+<Layout
+  title="Page Not Found"
+  description="This chapter could not be found. Return to the Carl Perez homepage or explore the reading room."
+>
+  <section class="section wrap" style="min-height:60vh">
+    <p class="eyebrow">404 / A MISSING PAGE</p>
+    <h1 style="margin-top:25px">
+      Let’s find
+      <br />
+      <em>another beginning.</em>
+    </h1>
+    <p style="margin-top:25px;color:var(--muted)">
+      This page may have moved, or the address may be incomplete.
+    </p>
+    <div class="hero-actions">
+      <a href="/" class="button button-dark">
+        Return home <Arrow />
+      </a>
+      <a href="/books/" class="text-link">
+        Explore the reading room <Arrow diagonal />
+      </a>
+    </div>
+  </section>
+</Layout>

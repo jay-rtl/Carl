@@ -1,0 +1,42 @@
+---
+interface Props {
+  categories: string[];
+  label: string;
+  placeholder: string;
+  count: number;
+  noun?: string;
+}
+const { categories, label, placeholder, count, noun = 'selections' } = Astro.props;
+---
+
+<div class="filter-toolbar">
+  <div class="filters" role="group" aria-label={`Filter ${label} by category`}>
+    <button type="button" data-filter="all" aria-pressed="true">
+      All
+    </button>
+    {categories.map((category) => (
+      <button type="button" data-filter={category.toLowerCase()} aria-pressed="false">
+        {category}
+      </button>
+    ))}
+  </div>
+  <label class="search-field">
+    <span class="sr-only">Search {label}</span>
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="10" cy="10" r="6.5" stroke="currentColor" />
+      <path d="m15 15 5 5" stroke="currentColor" />
+    </svg>
+    <input type="search" data-search-input placeholder={placeholder} autocomplete="off" />
+  </label>
+</div>
+<p class="filter-count" aria-live="polite" aria-atomic="true">
+  <span data-result-count>{count}</span> {noun}
+  <span class="filter-clear-note"> · An editorial selection</span>
+</p>
+<div class="empty-state" data-empty hidden>
+  <h2>No matching stories. Yet.</h2>
+  <p>Try a different search or explore the full collection.</p>
+  <button type="button" class="text-link" data-clear-filters>
+    Clear search and filters <span aria-hidden="true">↗</span>
+  </button>
+</div>

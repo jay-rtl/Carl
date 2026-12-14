@@ -1,0 +1,16 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg class:list={['monogram', className]} viewBox="0 0 68 68" fill="none" aria-hidden="true">
+  <path d="M53 14H15v40h38" stroke="currentColor" stroke-width=".65" />
+  <path
+    d="M43 23c-3-4-7-5-11-4-7 1-12 8-12 16s5 14 12 15c5 1 9-1 12-5M34 51V19h9c14 0 14 19 0 19h-9M29 51h13"
+    stroke="currentColor"
+    stroke-width="1.5"
+  />
+  <path d="M7 8h54v52H7z" stroke="currentColor" stroke-width=".4" />
+</svg>

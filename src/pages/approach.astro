@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { steps } from '../data/site';
+const details = [
+  'The first conversation is about the project as it exists today: the work completed, the questions still open, and the kind of partnership being sought. A short introduction is enough to begin assessing whether there may be a useful fit.',
+  'A close reading helps separate the central strengths from the problems that obscure them. Feedback should explain its reasoning and offer a manageable order of work. The writer keeps ownership of the creative decisions.',
+  'A clear positioning statement does not reduce a book to a formula. It gives another reader a useful point of entry. This stage considers category, audience, comparable titles, and the language of a query or proposal.',
+  'Preparation brings the work and its introduction into alignment. It includes practical checks, a discussion of expectations, and an understanding of what remains uncertain. Any proposed professional arrangement requires a separate written agreement.',
+];
+---
+
+<Layout
+  title="Approach"
+  description="Discover a four-part approach to manuscript development and publishing preparation: discover, develop, position, and prepare."
+>
+  <PageHero
+    eyebrow="THE APPROACH / CARE AT EVERY STAGE"
+    title="Read closely."
+    emphasis="Think beyond the page."
+    description="A clear process makes room for the unexpected. Four connected stages, shaped around the work rather than a formula."
+    image="library"
+    alt="A library interior with warm light and rows of books"
+  />
+  <section class="section wrap">
+    <div class="section-heading" data-reveal>
+      <div>
+        <p class="eyebrow">FROM FIRST IMPRESSION TO NEXT CHAPTER</p>
+        <h2>
+          An intentional
+          <br />
+          <em>way forward.</em>
+        </h2>
+      </div>
+      <p>
+        Each project has its own rhythm. A thoughtful process gives the work direction while leaving
+        room for discovery.
+      </p>
+    </div>
+    {steps.map((step, i) => (
+      <article class="approach-step" data-reveal>
+        <span class="process-number">0{i + 1}</span>
+        <div>
+          <h2>{step.title}</h2>
+          <h3>
+            <em>{step.subtitle}</em>
+          </h3>
+        </div>
+        <p>{details[i]}</p>
+      </article>
+    ))}
+  </section>
+  <Photo
+    class="wide-photo"
+    name="pages"
+    alt="A pen and notebook on a writer’s desk"
+    sizes="100vw"
+  />
+  <section class="section wrap two-column">
+    <div class="prose" data-reveal>
+      <p class="eyebrow">THE PRINCIPLE BEHIND THE PROCESS</p>
+      <h2>
+        Make the work stronger.
+        <br />
+        <em>Keep it your own.</em>
+      </h2>
+    </div>
+    <div class="prose" data-reveal>
+      <p class="lead">The point of a process is to make better creative decisions possible.</p>
+      <p>
+        Every manuscript asks for a different balance of patience, structure, and experimentation. A
+        useful plan is clear enough to guide the work and flexible enough to respond to what the
+        pages reveal.
+      </p>
+      <p>
+        Thoughtful preparation, honest discussion, and respect for the author’s intention guide
+        every stage of the conversation.
+      </p>
+    </div>
+  </section>
+  <ContactCTA />
+</Layout>

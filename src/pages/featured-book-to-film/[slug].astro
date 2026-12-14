@@ -1,0 +1,116 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
+import Arrow from '../../components/Arrow.astro';
+import FilmCard from '../../components/FilmCard.astro';
+import { films } from '../../data/site';
+export function getStaticPaths() {
+  return films.map((film) => ({ params: { slug: film.slug }, props: { film } }));
+}
+const { film } = Astro.props;
+const related = films.filter((item) => item.slug !== film.slug).slice(0, 3);
+---
+
+<Layout
+  title={`${film.title} (${film.year}) — From Page to Screen`}
+  description={`An editorial look at ${film.title}, adapted from ${film.author} and directed by ${film.director}. Explore the craft, official film source, and trailer.`}
+  image={`/images/${film.image}-1200.webp`}
+>
+  <nav class="wrap breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/featured-book-to-film/">Featured Book to Film</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{film.title}</span>
+  </nav>
+  <section class="page-hero page-hero-image" style="margin-top:20px">
+    <Photo class="page-hero-photo" name={film.image} alt="" eager sizes="100vw" />
+    <div class="wrap page-hero-inner">
+      <p class="eyebrow" data-hero>
+        {film.genre} / {film.year} / AN EDITORIAL SELECTION
+      </p>
+      <h1 data-hero>{film.title}</h1>
+      <p class="page-intro" data-hero>
+        From the book by {film.author}
+        <br />
+        Directed by {film.director}
+      </p>
+      <a
+        class="button button-gold"
+        href={film.trailer}
+        target="_blank"
+        rel="noopener noreferrer"
+        style="margin-top:30px"
+        data-hero
+      >
+        Watch the trailer <Arrow diagonal />
+      </a>
+    </div>
+  </section>
+  <section class="section wrap reading-layout">
+    <aside class="article-aside">
+      <p class="eyebrow">THE ADAPTATION NOTEBOOK</p>
+      <p>
+        {film.genre} · {film.year}
+      </p>
+      <p>Atmospheric photography</p>
+      <a href="/featured-book-to-film/" class="text-link">
+        All adaptations <Arrow />
+      </a>
+    </aside>
+    <article class="article-body">
+      <p class="lead">{film.text}</p>
+      <section>
+        <h2>
+          A note on <em>the craft.</em>
+        </h2>
+        <p>{film.craft}</p>
+      </section>
+      <section>
+        <h2>
+          Follow the <em>source.</em>
+        </h2>
+        <p>
+          Explore the published book and the official film information for further context. Trailers
+          open on their original platform; third-party privacy policies apply after you leave this
+          site.
+        </p>
+        <div class="hero-actions">
+          <a
+            class="button button-dark"
+            href={film.source}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Official film source <Arrow diagonal />
+          </a>
+          <a class="text-link" href={film.book} target="_blank" rel="noopener noreferrer">
+            Explore the book <Arrow diagonal />
+          </a>
+        </div>
+      </section>
+      <div class="article-end">
+        <p>Independent editorial commentary; no involvement in the production is implied.</p>
+      </div>
+    </article>
+  </section>
+  <section class="section dark-section">
+    <div class="wrap">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">KEEP EXPLORING</p>
+          <h2>
+            The story
+            <br />
+            <em>continues.</em>
+          </h2>
+        </div>
+      </div>
+      <div class="film-grid">
+        {related.map((item, i) => (
+          <FilmCard film={item} index={i} />
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

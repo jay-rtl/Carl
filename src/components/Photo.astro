@@ -1,0 +1,31 @@
+---
+import dimensions from '../data/image-dimensions.json';
+interface Props {
+  name: string;
+  alt: string;
+  class?: string;
+  eager?: boolean;
+  sizes?: string;
+}
+const {
+  name,
+  alt,
+  class: className = '',
+  eager = false,
+  sizes = '(max-width: 700px) 100vw, 50vw',
+} = Astro.props;
+const size = dimensions[name as keyof typeof dimensions] || { width: 2000, height: 1333 };
+---
+
+<img
+  class={className}
+  src={`/images/${name}-1200.webp`}
+  srcset={`/images/${name}-640.webp 640w, /images/${name}-1200.webp 1200w, /images/${name}-2000.webp 2000w`}
+  sizes={sizes}
+  width={size.width}
+  height={size.height}
+  alt={alt}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+  decoding="async"
+/>

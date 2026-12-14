@@ -1,0 +1,173 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Arrow from '../components/Arrow.astro';
+const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL || '';
+---
+
+<Layout
+  title="Contact — Begin a Conversation"
+  description="Prepare a manuscript, editorial development, publishing strategy, or general inquiry for Carl Perez. Review and download your draft before taking the next step."
+  image="/images/portrait-1200.webp"
+>
+  <PageHero
+    eyebrow="CONTACT / THE NEXT CHAPTER"
+    title="A story worth telling."
+    emphasis="A conversation worth having."
+    description="Introduce yourself, your work, and the question that brings you here. A thoughtful beginning can be a simple one."
+  />
+  <section class="section wrap contact-layout" id="inquiry">
+    <aside class="contact-sidebar" data-reveal>
+      <Photo name="portrait" alt="Carl Perez in his professional office portrait" eager />
+      <h2>Carl Perez</h2>
+      <p>
+        Independent Literary Agent
+        <br />
+        &amp; Publishing Strategist
+      </p>
+      <p>
+        For a manuscript inquiry, include the title, form or genre, approximate word count, and
+        current stage. A brief description is enough to begin.
+      </p>
+      <p>
+        Please do not include sensitive information, attachments, or a full manuscript. An inquiry
+        does not establish representation.
+      </p>
+      {contactEmail && (
+        <div class="contact-address">
+          <span>DIRECT CORRESPONDENCE</span>
+          <p>{contactEmail}</p>
+        </div>
+      )}
+    </aside>
+    <div>
+      <h2 class="form-heading">
+        Let’s begin <em>with your story.</em>
+      </h2>
+      <p class="form-explanation">
+        Prepare an inquiry draft to review or download. Fields marked * are required.
+      </p>
+      <noscript>
+        <p class="notice">
+          Enable JavaScript to prepare a draft. This form does not send messages.
+        </p>
+      </noscript>
+      <form class="inquiry-form" id="inquiry-form" data-contact-email={contactEmail}>
+        <div class="field">
+          <label for="name">Full name *</label>
+          <input
+            id="name"
+            name="name"
+            required
+            minlength="2"
+            maxlength="100"
+            autocomplete="name"
+            placeholder="Your name"
+            aria-describedby="name-error"
+          />
+          <span class="field-error" id="name-error"></span>
+        </div>
+        <div class="field">
+          <label for="email">Email address *</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            maxlength="254"
+            autocomplete="email"
+            placeholder="you@example.com"
+            aria-describedby="email-error"
+          />
+          <span class="field-error" id="email-error"></span>
+        </div>
+        <div class="field field-full">
+          <label for="category">What brings you here? *</label>
+          <select id="category" name="category" required aria-describedby="category-error">
+            <option value="">Select an inquiry type</option>
+            <option>Manuscript inquiry</option>
+            <option>Editorial development</option>
+            <option>Publishing strategy</option>
+            <option>General inquiry</option>
+          </select>
+          <span class="field-error" id="category-error"></span>
+        </div>
+        <div class="field field-full">
+          <label for="title">
+            Project title <span class="field-hint">(optional)</span>
+          </label>
+          <input
+            id="title"
+            name="title"
+            maxlength="200"
+            placeholder="A working title is welcome"
+            autocomplete="off"
+          />
+        </div>
+        <div class="field field-full">
+          <label for="message">Tell me about your work *</label>
+          <textarea
+            id="message"
+            name="message"
+            required
+            minlength="20"
+            maxlength="5000"
+            placeholder="A little about your story, where it is now, and what you hope comes next…"
+            aria-describedby="message-hint message-error"
+          ></textarea>
+          <span class="field-hint" id="message-hint">
+            20–5,000 characters. Please keep personal or confidential material out of your inquiry.
+          </span>
+          <span class="field-error" id="message-error"></span>
+        </div>
+        <div class="form-actions field-full">
+          <button type="button" class="button button-dark" data-prepare-inquiry>
+            Prepare inquiry <Arrow diagonal />
+          </button>
+          <p>Nothing is sent automatically.</p>
+        </div>
+        <p class="field-hint field-full">
+          Your details stay in this page until you leave or refresh. Downloads are saved on your
+          device. Read the{' '}
+          <a href="/privacy/" style="text-decoration:underline">
+            privacy &amp; editorial notes
+          </a>
+          .
+        </p>
+      </form>
+      <section
+        class="inquiry-preview"
+        id="inquiry-preview"
+        aria-labelledby="preview-heading"
+        hidden
+      >
+        <h3 id="preview-heading" tabindex="-1">
+          Your next chapter, <em>in draft.</em>
+        </h3>
+        <p id="preview-status" role="status">
+          Your draft is ready to review. Nothing has been sent.
+        </p>
+        <pre data-inquiry-text></pre>
+        <div class="form-actions">
+          <button type="button" class="button button-dark" data-download-inquiry>
+            Download inquiry <Arrow />
+          </button>
+          {contactEmail && (
+            <button type="button" class="button button-outline" data-open-email>
+              Open email draft <Arrow diagonal />
+            </button>
+          )}
+          <button type="button" class="text-link" data-edit-inquiry>
+            Return to editing <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+        <p class="field-hint">
+          {contactEmail
+            ? 'Opening an email draft passes these details to your email application. Review and send it yourself.'
+            : 'Your draft is ready to download. This form does not provide email delivery.'}
+        </p>
+      </section>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,54 @@
+{
+  "architecture": {
+    "width": 2000,
+    "height": 1849
+  },
+  "books": {
+    "width": 2000,
+    "height": 1333
+  },
+  "cinema": {
+    "width": 2000,
+    "height": 1333
+  },
+  "city": {
+    "width": 2000,
+    "height": 1230
+  },
+  "coast": {
+    "width": 2000,
+    "height": 1295
+  },
+  "countryside": {
+    "width": 2000,
+    "height": 1333
+  },
+  "desert": {
+    "width": 2000,
+    "height": 1325
+  },
+  "event": {
+    "width": 1024,
+    "height": 1536
+  },
+  "library": {
+    "width": 2000,
+    "height": 1173
+  },
+  "pages": {
+    "width": 2000,
+    "height": 1502
+  },
+  "portrait": {
+    "width": 1448,
+    "height": 1086
+  },
+  "reading": {
+    "width": 2000,
+    "height": 1500
+  },
+  "space": {
+    "width": 2000,
+    "height": 1331
+  }
+}

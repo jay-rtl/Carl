@@ -1,0 +1,82 @@
+---
+import Photo from './Photo.astro';
+const images = [
+  {
+    name: 'library',
+    title: 'The architecture of curiosity',
+    alt: 'Long rows of books and open reading spaces inside a library',
+  },
+  {
+    name: 'cinema',
+    title: 'A shared moment in the dark',
+    alt: 'Rows of red seats inside a cinema auditorium',
+  },
+  {
+    name: 'architecture',
+    title: 'A place for another perspective',
+    alt: 'Books lining the shelves of a library interior',
+  },
+];
+---
+
+<section class="section gallery-section">
+  <div class="wrap">
+    <div class="section-heading" data-reveal>
+      <div>
+        <p class="eyebrow">08 / A VISUAL NOTEBOOK</p>
+        <h2>
+          Spaces for
+          <br />
+          <em>the imagination.</em>
+        </h2>
+      </div>
+      <p>
+        An editorial collection of literary and cultural spaces.
+        <br />
+        Open a photograph to take a closer look.
+      </p>
+    </div>
+    <div class="gallery-grid">
+      {images.map((image, i) => (
+        <figure data-reveal>
+          <a
+            href={`/images/${image.name}-2000.webp`}
+            data-gallery
+            data-caption={image.title}
+            data-alt={image.alt}
+            aria-label={`Enlarge photograph: ${image.title}`}
+          >
+            <Photo name={image.name} alt={image.alt} sizes="(max-width:700px) 100vw, 45vw" />
+            <span class="gallery-enlarge" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+          <figcaption>
+            <span>
+              0{i + 1} / {image.title}
+            </span>
+            <span>PHOTO STUDY</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+<dialog class="gallery-dialog" aria-label="Photograph viewer">
+  <div class="dialog-toolbar">
+    <p>THE VISUAL NOTEBOOK</p>
+    <button type="button" data-gallery-close aria-label="Close photograph viewer">
+      Close <span aria-hidden="true">×</span>
+    </button>
+  </div>
+  <img data-gallery-image src="/images/library-1200.webp" alt="" width="2000" height="1333" />
+  <div class="dialog-bottom">
+    <button type="button" data-gallery-prev aria-label="Previous photograph">
+      ← Previous
+    </button>
+    <p data-gallery-caption></p>
+    <button type="button" data-gallery-next aria-label="Next photograph">
+      Next →
+    </button>
+  </div>
+</dialog>

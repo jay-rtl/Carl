@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import FilterBar from '../components/FilterBar.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { articles } from '../data/site';
+---
+
+<Layout
+  title="Blog — Notes from the Margins"
+  description="Original editorial articles on literary voice, manuscript preparation, revision, author platforms, book proposals, and the work of representation."
+>
+  <PageHero
+    eyebrow="THE BLOG / NOTES FROM THE MARGINS"
+    title="A little perspective."
+    emphasis="For the writing life."
+    description="Considered thoughts on craft, books, and the many decisions between a first sentence and a finished manuscript."
+  />
+  <section class="section wrap" data-filter-scope>
+    <FilterBar
+      categories={['The craft', 'Manuscript notes', 'Representation', 'Publishing']}
+      label="journal entries"
+      placeholder="Search the journal"
+      count={6}
+      noun="journal entries"
+    />
+    <div class="article-grid">
+      {articles.map((article) => (
+        <ArticleCard article={article} />
+      ))}
+    </div>
+  </section>
+  <ContactCTA />
+</Layout>

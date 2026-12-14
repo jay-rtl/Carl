@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import FilmCard from '../../components/FilmCard.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { films } from '../../data/site';
+---
+
+<Layout
+  title="Featured Book to Film"
+  description="Explore 12 book-to-film adaptations through original editorial notes, genre filters, official trailers, and book sources. An independent cultural selection."
+  image="/images/cinema-1200.webp"
+>
+  <PageHero
+    eyebrow="FEATURED BOOK TO FILM / BEYOND THE PAGE"
+    title="Written worlds."
+    emphasis="Cinematic lives."
+    description="A story can find more than one way to reach us. Explore the craft of moving from the page to the screen."
+    image="cinema"
+    alt="Red seats in a quiet cinema auditorium"
+  />
+  <section class="section wrap" data-filter-scope>
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">THE ADAPTATION COLLECTION</p>
+        <h2>
+          Another way
+          <br />
+          <em>into the story.</em>
+        </h2>
+      </div>
+      <p>
+        An independent editorial selection, exploring the craft behind stories that found a new life
+        on screen.
+      </p>
+    </div>
+    <FilterBar
+      categories={['Sci-Fi', 'Drama', 'Romance', 'Adventure', 'Thriller', 'Young Adult', 'Fantasy']}
+      label="adaptations"
+      placeholder="Search title, author, or director"
+      count={12}
+      noun="adaptations"
+    />
+    <div class="film-grid">
+      {films.map((film, i) => (
+        <FilmCard film={film} index={i} />
+      ))}
+    </div>
+    <p class="collection-note">
+      Atmospheric photography accompanies these independent selections. Explore each title for book
+      information, official film sources, and trailers.
+    </p>
+  </section>
+  <ContactCTA />
+</Layout>

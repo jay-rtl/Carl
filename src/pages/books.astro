@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import FilterBar from '../components/FilterBar.astro';
+import BookShelf from '../components/BookShelf.astro';
+import EventSpotlight from '../components/EventSpotlight.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+---
+
+<Layout
+  title="Books & Reading Recommendations"
+  description="A considered reading shelf of enduring stories, with original craft notes and links to source editions. Reading recommendations, not represented works."
+>
+  <PageHero
+    eyebrow="BOOKS / THE READING ROOM"
+    title="A shelf of stories."
+    emphasis="A world of possibilities."
+    description="Reading recommendations to linger over, learn from, and return to—with original notes on the craft behind each story."
+  />
+  <section class="section wrap" data-filter-scope>
+    <FilterBar
+      categories={['Fiction', 'Coming of age', 'Adventure']}
+      label="books"
+      placeholder="Search title or author"
+      count={6}
+      noun="books"
+    />
+    <BookShelf all />
+  </section>
+  <EventSpotlight />
+  <ContactCTA />
+</Layout>

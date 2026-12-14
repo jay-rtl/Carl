@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BookCover from '../components/BookCover.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import Arrow from '../components/Arrow.astro';
+import { books } from '../data/site';
+export function getStaticPaths() {
+  return books.map((book) => ({ params: { slug: book.slug }, props: { book } }));
+}
+const { book } = Astro.props;
+---
+
+<Layout
+  title={`${book.title} — The Reading Room`}
+  description={`${book.title} by ${book.author}: an original reading note on craft, voice, and storytelling, with a verified Project Gutenberg source.`}
+>
+  <nav class="wrap breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/books/">Books</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Reading note</span>
+  </nav>
+  <section class="section wrap book-detail">
+    <div class="book-detail-visual" data-hero>
+      <BookCover book={book} large />
+    </div>
+    <div data-hero>
+      <p class="eyebrow">THE READING ROOM / A RECOMMENDATION</p>
+      <h1>{book.title}</h1>
+      <p class="book-detail-author">by {book.author}</p>
+      <dl class="detail-facts">
+        <div>
+          <dt>First published</dt>
+          <dd>{book.year}</dd>
+        </div>
+        <div>
+          <dt>Shelf</dt>
+          <dd>{book.genre}</dd>
+        </div>
+        <div>
+          <dt>Selection</dt>
+          <dd>Reading recommendation</dd>
+        </div>
+      </dl>
+      <div class="detail-prose">
+        <p>{book.description}</p>
+        <h2>
+          Read for <em>the craft.</em>
+        </h2>
+        <p>{book.craft}</p>
+        <a class="button button-dark" href={book.source} target="_blank" rel="noopener noreferrer">
+          Explore on Project Gutenberg <Arrow diagonal />
+        </a>
+        <p class="collection-note">
+          Explore the source edition and its copyright guidance for your country.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="section quote-section">
+    <div class="wrap">
+      <p class="eyebrow" style="color:var(--gold)">
+        A NOTE TO TAKE BACK TO THE DESK
+      </p>
+      <h2 style="max-width:850px;margin-top:24px">{book.note}</h2>
+      <a href="/books/" class="text-link" style="margin-top:30px">
+        Return to the reading room <Arrow />
+      </a>
+    </div>
+  </section>
+  <ContactCTA />
+</Layout>

@@ -1,0 +1,191 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import http from 'node:http';
+import assert from 'node:assert/strict';
+import { chromium, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const artifact = path.resolve('.deploy/dist');
+const publicRoot = 'https://jay-rtl.github.io/Carl/';
+let target = process.argv[2] || publicRoot;
+let server;
+if (target === '--local') {
+  const types = {
+    '.html': 'text/html',
+    '.css': 'text/css',
+    '.js': 'text/javascript',
+    '.svg': 'image/svg+xml',
+    '.webp': 'image/webp',
+    '.woff2': 'font/woff2',
+    '.woff': 'font/woff',
+    '.xml': 'application/xml',
+    '.txt': 'text/plain',
+  };
+  server = http.createServer(async (request, response) => {
+    const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+    if (!pathname.startsWith('/Carl/')) {
+      response.writeHead(404);
+      response.end();
+      return;
+    }
+    let file = path.resolve(artifact, pathname.slice('/Carl/'.length));
+    if (file !== artifact && !file.startsWith(artifact + path.sep)) {
+      response.writeHead(403);
+      response.end();
+      return;
+    }
+    try {
+      if ((await fs.stat(file)).isDirectory()) file = path.join(file, 'index.html');
+      response.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
+      response.end(await fs.readFile(file));
+    } catch {
+      response.writeHead(404, { 'Content-Type': 'text/html' });
+      response.end(await fs.readFile(path.join(artifact, '404.html')));
+    }
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  target = `http://127.0.0.1:${server.address().port}/Carl/`;
+}
+async function walk(directory) {
+  return (
+    await Promise.all(
+      (await fs.readdir(directory, { withFileTypes: true })).map((entry) =>
+        entry.isDirectory()
+          ? walk(path.join(directory, entry.name))
+          : path.join(directory, entry.name),
+      ),
+    )
+  ).flat();
+}
+const files = await walk(artifact);
+const htmlFiles = files.filter((file) => file.endsWith('.html'));
+const errors = [];
+let localReferences = 0;
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+try {
+  for (const file of htmlFiles) {
+    const route = path
+      .relative(artifact, file)
+      .replaceAll('\\', '/')
+      .replace(/index\.html$/, '');
+    const response = await fetch(new URL(route, target));
+    assert.equal(response.status, 200, route);
+    const html = await response.text();
+    assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+    assert.doesNotMatch(html, /Elijah|Wolfson|design preview|demo copy|pending client/i);
+    if (route !== '404.html')
+      assert.ok(
+        html.includes(`href="${new URL(route, publicRoot).href}"`),
+        `Canonical mismatch ${route}`,
+      );
+    for (const [, attribute, value] of html.matchAll(/\b(href|src|poster|srcset)="([^"]+)"/g)) {
+      const urls =
+        attribute === 'srcset'
+          ? value.split(',').map((item) => item.trim().split(/\s+/)[0])
+          : [value];
+      for (const url of urls) {
+        if (!url.startsWith('/') || url.startsWith('//')) continue;
+        assert.ok(url.startsWith('/Carl/'), `${route}: unprefixed ${url}`);
+        const pathname = url.split(/[?#]/)[0].slice('/Carl/'.length);
+        let destination = path.join(artifact, pathname);
+        if ((await fs.stat(destination)).isDirectory())
+          destination = path.join(destination, 'index.html');
+        await fs.access(destination);
+        localReferences++;
+      }
+    }
+  }
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    reducedMotion: 'reduce',
+  });
+  const page = await context.newPage();
+  page.on('pageerror', (error) => errors.push(String(error)));
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  page.on('response', (response) => {
+    if (response.status() >= 400 && response.url().startsWith(new URL(target).origin))
+      errors.push(`${response.status()} ${response.url()}`);
+  });
+  for (const route of ['', 'caa/', 'books/', 'featured-book-to-film/', 'contact/']) {
+    await page.goto(new URL(route, target).href, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('main h1')).toBeVisible();
+    const axe = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    assert.deepEqual(
+      axe.violations.map((v) => v.id),
+      [],
+      `Accessibility: ${route}`,
+    );
+    for (const width of [1440, 768, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(
+        () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+      );
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
+        false,
+        `${route}: overflow ${width}`,
+      );
+    }
+    await page.setViewportSize({ width: 1440, height: 1000 });
+  }
+  await page.goto(new URL('featured-book-to-film/', target).href);
+  await page.getByRole('searchbox').fill('Dune');
+  await expect(page.locator('.film-card:visible')).toHaveCount(1);
+  await page.locator('.film-card:visible h3 a').click();
+  await expect(page.locator('main h1')).toHaveText('Dune');
+  await page.goto(new URL('contact/', target).href);
+  const posts = [];
+  page.on('request', (request) => {
+    if (request.method() !== 'GET') posts.push(request.url());
+  });
+  await page.locator('#name').fill('Preview Reviewer');
+  await page.locator('#email').fill('review@example.com');
+  await page.locator('#category').selectOption('Manuscript inquiry');
+  await page.locator('#message').fill('A synthetic review of the live preview inquiry draft.');
+  await page.getByRole('button', { name: 'Prepare inquiry' }).click();
+  await expect(page.locator('#inquiry-preview')).toBeVisible();
+  assert.deepEqual(posts, []);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(new URL('caa/', target).href);
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await expect(page.locator('#primary-nav')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded', 'false');
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(target, { waitUntil: 'networkidle' });
+  await page.screenshot({ path: '.deploy/live-desktop.png' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: '.deploy/live-mobile.png' });
+  assert.equal((await fetch(new URL('a-missing-chapter/', target))).status, 404);
+  assert.match(await (await fetch(new URL('robots.txt', target))).text(), /Disallow: \//);
+  assert.deepEqual(errors, []);
+  const report = {
+    target,
+    htmlPages: htmlFiles.length,
+    localReferences,
+    accessibilityPages: 5,
+    viewports: [1440, 768, 390],
+    filmSearch: 'PASS',
+    inquiryDraft: 'PASS',
+    mobileMenu: 'PASS',
+    custom404: 'PASS',
+    noindex: 'PASS',
+    runtimeErrors: errors,
+    checkedAt: new Date().toISOString(),
+  };
+  await fs.writeFile(
+    target.startsWith('http://127.')
+      ? '.deploy/local-verification.json'
+      : '.deploy/live-verification.json',
+    JSON.stringify(report, null, 2),
+  );
+  console.log(JSON.stringify(report));
+} finally {
+  await browser.close();
+  if (server) await new Promise((resolve) => server.close(resolve));
+}

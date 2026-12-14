@@ -1,0 +1,47 @@
+---
+import { navigation } from '../data/site';
+import Monogram from './Monogram.astro';
+import Arrow from './Arrow.astro';
+import { pagePath } from '../utils/site-url';
+const path = pagePath(Astro.url.pathname);
+---
+
+<a class="skip-link" href="#main">
+  Skip to content
+</a>
+<header class="site-header">
+  <div class="masthead wrap">
+    <a href="/" class="brand">
+      <Monogram />
+      <span class="brand-type">
+        Carl Perez<span>INDEPENDENT LITERARY AGENT</span>
+      </span>
+    </a>
+    <p class="masthead-motto">
+      Great stories deserve
+      <br />
+      <em>extraordinary journeys.</em>
+    </p>
+    <a class="masthead-contact text-link" href="/contact/">
+      A conversation begins here <Arrow diagonal />
+    </a>
+    <button class="menu-toggle" aria-controls="primary-nav" aria-expanded="false">
+      <span>Menu</span>
+      <span class="menu-lines" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="nav-shell">
+    <nav class="primary-nav wrap" id="primary-nav" aria-label="Main navigation">
+      {navigation.map(([label, href]) => (
+        <a
+          href={href}
+          aria-current={path === href ? 'page' : undefined}
+          class:list={[{ active: href !== '/' && path.startsWith(href) }]}
+        >
+          {label}
+          {label === 'Contact' && <Arrow diagonal />}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

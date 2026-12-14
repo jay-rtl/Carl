@@ -1,0 +1,57 @@
+---
+import Monogram from './Monogram.astro';
+import { navigation } from '../data/site';
+import Arrow from './Arrow.astro';
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="brand">
+        <Monogram />
+        <span class="brand-type">
+          Carl Perez<span>INDEPENDENT LITERARY AGENT</span>
+        </span>
+      </a>
+      <p>
+        For the love of the story.
+        <br />
+        For the life of the writer.
+        <br />
+        <em>For the journey ahead.</em>
+      </p>
+    </div>
+    <div class="footer-nav">
+      <p class="eyebrow">THE COLLECTION</p>
+      {navigation.slice(1, 6).map(([label, href]) => (
+        <a href={href}>{label}</a>
+      ))}
+    </div>
+    <div class="footer-nav">
+      <p class="eyebrow">IN CONVERSATION</p>
+      {navigation.slice(6).map(([label, href]) => (
+        <a href={href}>{label}</a>
+      ))}
+    </div>
+    <div class="footer-note">
+      <p class="eyebrow">AN INDEPENDENT PERSPECTIVE</p>
+      <p>
+        Storytelling. Editorial care.
+        <br />A considered way forward.
+      </p>
+      <a class="text-link" href="/contact/">
+        Introduce your story <Arrow diagonal />
+      </a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© {new Date().getFullYear()} Carl Perez. All rights reserved.</p>
+    <p>Independent Literary Agent &amp; Publishing Strategist</p>
+    <div>
+      <a href="/privacy/">Privacy &amp; editorial notes</a>
+      <a href="#top" aria-label="Back to top">
+        Back to top ↑
+      </a>
+    </div>
+  </div>
+</footer>

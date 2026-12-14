@@ -1,0 +1,223 @@
+{
+  "pages": 36,
+  "externalLinks": 41,
+  "failures": [],
+  "metadata": [
+    {
+      "route": "/404.html",
+      "title": "Page Not Found — Carl Perez",
+      "description": "This chapter could not be found. Return to the Carl Perez homepage or explore the reading room.",
+      "noindex": true
+    },
+    {
+      "route": "/about/",
+      "title": "About — Carl Perez",
+      "description": "Meet the perspective behind Carl Perez: attentive reading, constructive editorial conversation, and a commitment to the person behind the manuscript.",
+      "noindex": true
+    },
+    {
+      "route": "/approach/",
+      "title": "Approach — Carl Perez",
+      "description": "Discover a four-part approach to manuscript development and publishing preparation: discover, develop, position, and prepare.",
+      "noindex": true
+    },
+    {
+      "route": "/blog/",
+      "title": "Blog — Notes from the Margins — Carl Perez",
+      "description": "Original editorial articles on literary voice, manuscript preparation, revision, author platforms, book proposals, and the work of representation.",
+      "noindex": true
+    },
+    {
+      "route": "/book-jane-eyre/",
+      "title": "Jane Eyre — The Reading Room — Carl Perez",
+      "description": "Jane Eyre by Charlotte Brontë: an original reading note on craft, voice, and storytelling, with a verified Project Gutenberg source.",
+      "noindex": true
+    },
+    {
+      "route": "/book-little-women/",
+      "title": "Little Women — The Reading Room — Carl Perez",
+      "description": "Little Women by Louisa May Alcott: an original reading note on craft, voice, and storytelling, with a verified Project Gutenberg source.",
+      "noindex": true
+    },
+    {
+      "route": "/book-middlemarch/",
+      "title": "Middlemarch — The Reading Room — Carl Perez",
+      "description": "Middlemarch by George Eliot: an original reading note on craft, voice, and storytelling, with a verified Project Gutenberg source.",
+      "noindex": true
+    },
+    {
+      "route": "/book-moby-dick/",
+      "title": "Moby-Dick — The Reading Room — Carl Perez",
+      "description": "Moby-Dick by Herman Melville: an original reading note on craft, voice, and storytelling, with a verified Project Gutenberg source.",
+      "noindex": true
+    },
+    {
+      "route": "/book-pride-and-prejudice/",
+      "title": "Pride and Prejudice — The Reading Room — Carl Perez",
+      "description": "Pride and Prejudice by Jane Austen: an original reading note on craft, voice, and storytelling, with a verified Project Gutenberg source.",
+      "noindex": true
+    },
+    {
+      "route": "/book-the-great-gatsby/",
+      "title": "The Great Gatsby — The Reading Room — Carl Perez",
+      "description": "The Great Gatsby by F. Scott Fitzgerald: an original reading note on craft, voice, and storytelling, with a verified Project Gutenberg source.",
+      "noindex": true
+    },
+    {
+      "route": "/books/",
+      "title": "Books &amp; Reading Recommendations — Carl Perez",
+      "description": "A considered reading shelf of enduring stories, with original craft notes and links to source editions. Reading recommendations, not represented works.",
+      "noindex": true
+    },
+    {
+      "route": "/caa/",
+      "title": "CAA — Independent Industry Reference — Carl Perez",
+      "description": "A publishing industry perspective from Carl Perez, with a direct reference to Creative Artists Agency’s official books division.",
+      "noindex": true
+    },
+    {
+      "route": "/contact/",
+      "title": "Contact — Begin a Conversation — Carl Perez",
+      "description": "Prepare a manuscript, editorial development, publishing strategy, or general inquiry for Carl Perez. Review and download your draft before taking the next step.",
+      "noindex": true
+    },
+    {
+      "route": "/featured-book-to-film/dune/",
+      "title": "Dune (2021) — From Page to Screen — Carl Perez",
+      "description": "An editorial look at Dune, adapted from Frank Herbert and directed by Denis Villeneuve. Explore the craft, official film source, and trailer.",
+      "noindex": true
+    },
+    {
+      "route": "/featured-book-to-film/gone-girl/",
+      "title": "Gone Girl (2014) — From Page to Screen — Carl Perez",
+      "description": "An editorial look at Gone Girl, adapted from Gillian Flynn and directed by David Fincher. Explore the craft, official film source, and trailer.",
+      "noindex": true
+    },
+    {
+      "route": "/featured-book-to-film/",
+      "title": "Featured Book to Film — Carl Perez",
+      "description": "Explore 12 book-to-film adaptations through original editorial notes, genre filters, official trailers, and book sources. An independent cultural selection.",
+      "noindex": true
+    },
+    {
+      "route": "/featured-book-to-film/life-of-pi/",
+      "title": "Life of Pi (2012) — From Page to Screen — Carl Perez",
+      "description": "An editorial look at Life of Pi, adapted from Yann Martel and directed by Ang Lee. Explore the craft, official film source, and trailer.",
+      "noindex": true
+    },
+    {
+      "route": "/featured-book-to-film/little-women/",
+      "title": "Little Women (2019) — From Page to Screen — Carl Perez",
+      "description": "An editorial look at Little Women, adapted from Louisa May Alcott and directed by Greta Gerwig. Explore the craft, official film source, and trailer.",
+      "noindex": true
+    },
+    {
+      "route": "/featured-book-to-film/pride-and-prejudice/",
+      "title": "Pride &amp; Prejudice (2005) — From Page to Screen — Carl Perez",
+      "description": "An editorial look at Pride &amp; Prejudice, adapted from Jane Austen and directed by Joe Wright. Explore the craft, official film source, and trailer.",
+      "noindex": true
+    },
+    {
+      "route": "/featured-book-to-film/the-fault-in-our-stars/",
+      "title": "The Fault in Our Stars (2014) — From Page to Screen — Carl Perez",
+      "description": "An editorial look at The Fault in Our Stars, adapted from John Green and directed by Josh Boone. Explore the craft, official film source, and trailer.",
+      "noindex": true
+    },
+    {
+      "route": "/featured-book-to-film/the-godfather/",
+      "title": "The Godfather (1972) — From Page to Screen — Carl Perez",
+      "description": "An editorial look at The Godfather, adapted from Mario Puzo and directed by Francis Ford Coppola. Explore the craft, official film source, and trailer.",
+      "noindex": true
+    },
+    {
+      "route": "/featured-book-to-film/the-great-gatsby/",
+      "title": "The Great Gatsby (2013) — From Page to Screen — Carl Perez",
+      "description": "An editorial look at The Great Gatsby, adapted from F. Scott Fitzgerald and directed by Baz Luhrmann. Explore the craft, official film source, and trailer.",
+      "noindex": true
+    },
+    {
+      "route": "/featured-book-to-film/the-hunger-games/",
+      "title": "The Hunger Games (2012) — From Page to Screen — Carl Perez",
+      "description": "An editorial look at The Hunger Games, adapted from Suzanne Collins and directed by Gary Ross. Explore the craft, official film source, and trailer.",
+      "noindex": true
+    },
+    {
+      "route": "/featured-book-to-film/the-lion-the-witch-and-the-wardrobe/",
+      "title": "The Lion, the Witch and the Wardrobe (2005) — From Page to Screen — Carl Perez",
+      "description": "An editorial look at The Lion, the Witch and the Wardrobe, adapted from C. S. Lewis and directed by Andrew Adamson. Explore the craft, official film source, and trailer.",
+      "noindex": true
+    },
+    {
+      "route": "/featured-book-to-film/the-martian/",
+      "title": "The Martian (2015) — From Page to Screen — Carl Perez",
+      "description": "An editorial look at The Martian, adapted from Andy Weir and directed by Ridley Scott. Explore the craft, official film source, and trailer.",
+      "noindex": true
+    },
+    {
+      "route": "/featured-book-to-film/the-maze-runner/",
+      "title": "The Maze Runner (2014) — From Page to Screen — Carl Perez",
+      "description": "An editorial look at The Maze Runner, adapted from James Dashner and directed by Wes Ball. Explore the craft, official film source, and trailer.",
+      "noindex": true
+    },
+    {
+      "route": "/",
+      "title": "Carl Perez — Independent Literary Agent &amp; Publishing Strategist",
+      "description": "A considered approach to storytelling, editorial development, and literary representation. Discover the world of Carl Perez, independent literary agent.",
+      "noindex": true
+    },
+    {
+      "route": "/journal-building-an-author-platform/",
+      "title": "Build a readership, one meaningful connection at a time — Carl Perez",
+      "description": "An author’s public presence is most useful when it grows from the work and gives the right readers a reason to return.",
+      "noindex": true
+    },
+    {
+      "route": "/journal-distinctive-literary-voice/",
+      "title": "The quiet power of a distinctive voice — Carl Perez",
+      "description": "A voice becomes memorable through the quality of its attention. Before asking how a sentence sounds, ask what only this narrator would notice.",
+      "noindex": true
+    },
+    {
+      "route": "/journal-editorial-revision-and-the-journey/",
+      "title": "Revision as an act of listening — Carl Perez",
+      "description": "A draft tells you what you meant to write. Revision asks what the pages are actually doing, and whether those two things have met.",
+      "noindex": true
+    },
+    {
+      "route": "/journal-preparing-your-manuscript/",
+      "title": "Before you send the manuscript — Carl Perez",
+      "description": "Readiness is more useful than perfection. A thoughtful final pass helps a reader meet the work without avoidable friction.",
+      "noindex": true
+    },
+    {
+      "route": "/journal-professional-book-proposal/",
+      "title": "A book proposal is an invitation to understand — Carl Perez",
+      "description": "The strongest proposal makes a project legible: its central promise, its intended reader, and the thinking that will sustain a whole book.",
+      "noindex": true
+    },
+    {
+      "route": "/journal-role-of-a-literary-agent/",
+      "title": "What a literary partnership should make possible — Carl Perez",
+      "description": "The useful question is not simply what an agent does. It is how a particular relationship will work, and what each person understands it to include.",
+      "noindex": true
+    },
+    {
+      "route": "/perspectives/",
+      "title": "Perspectives — Words to Keep — Carl Perez",
+      "description": "Literary excerpts from Charlotte Brontë, Jane Austen, and F. Scott Fitzgerald, with attribution, context, source links, and original reflections on craft.",
+      "noindex": true
+    },
+    {
+      "route": "/privacy/",
+      "title": "Privacy &amp; Editorial Notes — Carl Perez",
+      "description": "How inquiry drafts, photography, external references, and editorial selections are handled on the Carl Perez website.",
+      "noindex": true
+    },
+    {
+      "route": "/representation/",
+      "title": "Representation — Carl Perez",
+      "description": "Explore literary representation, editorial development, publishing strategy, and author advocacy through a considered, author-centered approach.",
+      "noindex": true
+    }
+  ]
+}

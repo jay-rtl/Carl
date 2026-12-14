@@ -1,0 +1,283 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Photo from '../components/Photo.astro';
+import Arrow from '../components/Arrow.astro';
+import BookShelf from '../components/BookShelf.astro';
+import FilmCard from '../components/FilmCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import EventSpotlight from '../components/EventSpotlight.astro';
+import Gallery from '../components/Gallery.astro';
+import { services, steps, films, articles } from '../data/site';
+---
+
+<Layout
+  title="Home"
+  description="A considered approach to storytelling, editorial development, and literary representation. Discover the world of Carl Perez, independent literary agent."
+  image="/images/portrait-1200.webp"
+>
+  <section class="home-hero">
+    <div class="hero-photo">
+      <Photo
+        name="portrait"
+        alt="Carl Perez in a navy suit in a warmly lit office"
+        eager
+        sizes="(max-width:700px) 100vw, 55vw"
+      />
+    </div>
+    <div class="hero-shade"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow" data-hero>
+          <span class="small-rule"></span>INDEPENDENT IN SPIRIT. LITERARY BY NATURE.
+        </p>
+        <h1 data-hero>
+          Where powerful
+          <br />
+          stories find
+          <br />
+          <em>their path.</em>
+        </h1>
+        <p class="hero-description" data-hero>
+          A considered approach to storytelling, creative development, and the journey from
+          manuscript to publication.
+        </p>
+        <div class="hero-actions" data-hero>
+          <a href="/representation/" class="button button-gold">
+            Explore representation <Arrow diagonal />
+          </a>
+          <a href="/about/" class="text-link">
+            Meet Carl Perez <Arrow />
+          </a>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <a href="#introduction" class="scroll-cue">
+          SCROLL TO DISCOVER <span aria-hidden="true">↓</span>
+        </a>
+        <span>VOICE. VISION. POSSIBILITY.</span>
+        <span class="hero-photo-caption">CARL PEREZ / A PERSONAL PERSPECTIVE</span>
+      </div>
+    </div>
+  </section>
+  <div class="manifesto-strip">
+    <div class="wrap">
+      <span>LITERARY REPRESENTATION</span>
+      <i aria-hidden="true">✦</i>
+      <span>EDITORIAL DEVELOPMENT</span>
+      <i aria-hidden="true">✦</i>
+      <span>PUBLISHING STRATEGY</span>
+      <i aria-hidden="true">✦</i>
+      <span>AUTHOR ADVOCACY</span>
+    </div>
+  </div>
+  <section class="section wrap introduction" id="introduction">
+    <div class="intro-image" data-reveal>
+      <Photo name="reading" alt="A young reader silhouetted against a warm evening sky" />
+      <div class="image-caption">
+        <span>01 / A LITERARY PERSPECTIVE</span>
+        <span>THE STORY COMES FIRST</span>
+      </div>
+      <span class="image-note">
+        A little curiosity.
+        <br />
+        <em>A lasting connection.</em>
+      </span>
+    </div>
+    <div class="intro-copy" data-reveal>
+      <p class="eyebrow">A NOTE FROM CARL</p>
+      <h2>
+        Behind every book,
+        <br />
+        <em>a world worth finding.</em>
+      </h2>
+      <p class="lead">
+        The best stories do more than hold our attention. They change the way we pay attention.
+      </p>
+      <p>
+        My starting point is the manuscript: its voice, its questions, and the life it might have in
+        the hands of a reader. From there comes a conversation about what the work needs and where
+        it could go.
+      </p>
+      <p>
+        Editorial care and publishing perspective belong together. So do candor, curiosity, and
+        respect for the person behind the pages.
+      </p>
+      <a href="/about/" class="text-link">
+        More about Carl <Arrow diagonal />
+      </a>
+      <p class="signature">Carl Perez</p>
+    </div>
+  </section>
+  <section class="section dark-section">
+    <div class="wrap">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="eyebrow">02 / THE WORK</p>
+          <h2>
+            For the story.
+            <br />
+            <em>For what comes next.</em>
+          </h2>
+        </div>
+        <p>
+          A thoughtful partnership between
+          <br />
+          creative instinct and a considered plan.
+        </p>
+      </div>
+      <div class="service-grid">
+        {services.map((s, i) => (
+          <a class="service-item" data-reveal href={`/representation/#${s.slug}`}>
+            <span class="service-number">0{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <span class="service-link">
+              Discover more <Arrow diagonal />
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section wrap">
+    <div class="section-heading" data-reveal>
+      <div>
+        <p class="eyebrow">03 / THE READING ROOM</p>
+        <h2>
+          Some stories
+          <br />
+          <em>never leave you.</em>
+        </h2>
+      </div>
+      <div>
+        <p>
+          A few books to read slowly.
+          <br />
+          And return to, often.
+        </p>
+        <a class="text-link" href="/books/">
+          Explore the bookshelf <Arrow />
+        </a>
+      </div>
+    </div>
+    <BookShelf />
+    <p class="collection-note">
+      A personal reading shelf, with original notes on the craft behind each story.
+    </p>
+  </section>
+  <section class="approach-preview section">
+    <div class="wrap approach-layout">
+      <div class="approach-intro" data-reveal>
+        <p class="eyebrow">04 / A CONSIDERED APPROACH</p>
+        <h2>
+          Good stories.
+          <br />
+          Thoughtful work.
+          <br />
+          <em>Meaningful journeys.</em>
+        </h2>
+        <p>A manuscript’s next chapter begins with understanding what makes it its own.</p>
+        <a class="text-link" href="/approach/">
+          Discover the approach <Arrow diagonal />
+        </a>
+      </div>
+      <ol class="process-list">
+        {steps.map((s, i) => (
+          <li data-reveal>
+            <span class="process-number">0{i + 1}</span>
+            <div>
+              <h3>
+                {s.title}
+                <em>{s.subtitle}</em>
+              </h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="section dark-section film-preview">
+    <div class="wrap">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="eyebrow">05 / BEYOND THE PAGE</p>
+          <h2>
+            A different medium.
+            <br />
+            <em>The same power of story.</em>
+          </h2>
+        </div>
+        <div>
+          <p>
+            When written worlds become
+            <br />
+            cinematic experiences.
+          </p>
+          <a class="text-link" href="/featured-book-to-film/">
+            From page to screen <Arrow />
+          </a>
+        </div>
+      </div>
+      <div class="film-grid">
+        {[films[1], films[3], films[0]].map((film, i) => (
+          <FilmCard film={film} index={i} />
+        ))}
+      </div>
+      <p class="collection-note">
+        Selections from the adaptation notebook, exploring the conversation between books and film.
+      </p>
+    </div>
+  </section>
+  <EventSpotlight />
+  <section class="section wrap">
+    <div class="section-heading" data-reveal>
+      <div>
+        <p class="eyebrow">07 / THE JOURNAL</p>
+        <h2>
+          Notes from
+          <br />
+          <em>the margins.</em>
+        </h2>
+      </div>
+      <div>
+        <p>
+          On writing, reading, and finding
+          <br />a considered way forward.
+        </p>
+        <a class="text-link" href="/blog/">
+          All journal entries <Arrow />
+        </a>
+      </div>
+    </div>
+    <div class="article-grid">
+      {articles.slice(0, 3).map((article) => (
+        <ArticleCard article={article} />
+      ))}
+    </div>
+  </section>
+  <Gallery />
+  <section class="quote-section section">
+    <div class="wrap quote-layout">
+      <p class="eyebrow">09 / WORDS TO KEEP</p>
+      <div data-reveal>
+        <blockquote>
+          “I am no bird; and no net
+          <br />
+          ensnares me;”
+        </blockquote>
+        <p class="quote-attribution">
+          CHARLOTTE BRONTË <span>Jane Eyre, Chapter XXIII</span>
+        </p>
+        <p class="quote-context">
+          A declaration of independence. A reminder of what a voice can hold.
+        </p>
+        <a href="/perspectives/" class="text-link">
+          Explore perspectives <Arrow />
+        </a>
+      </div>
+    </div>
+  </section>
+  <ContactCTA />
+</Layout>

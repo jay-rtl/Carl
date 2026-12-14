@@ -1,0 +1,46 @@
+---
+import type { films } from '../data/site';
+import Photo from './Photo.astro';
+import Arrow from './Arrow.astro';
+interface Props {
+  film: (typeof films)[number];
+  index?: number;
+}
+const { film, index = 0 } = Astro.props;
+---
+
+<article
+  class="film-card"
+  data-reveal
+  data-filter-item
+  data-category={film.genre.toLowerCase()}
+  data-search={`${film.title} ${film.author} ${film.director} ${film.genre} ${film.year}`.toLowerCase()}
+>
+  <a class={`film-art film-art-${film.slug}`} href={`/featured-book-to-film/${film.slug}/`}>
+    <Photo name={film.image} alt="" sizes="(max-width:700px) 100vw, 33vw" />
+    <div class="film-art-top" aria-hidden="true">
+      <span>FROM THE PAGE / TO THE SCREEN</span>
+      <span>{String(index + 1).padStart(2, '0')}</span>
+    </div>
+    <span class="film-art-title">{film.title}</span>
+    <span class="film-art-label" aria-hidden="true">
+      {film.label}
+    </span>
+    <span class="film-open">
+      <Arrow diagonal />
+    </span>
+  </a>
+  <div class="film-meta">
+    <span>{film.genre}</span>
+    <span>
+      {film.year} / {film.director}
+    </span>
+  </div>
+  <h3>
+    <a href={`/featured-book-to-film/${film.slug}/`}>{film.title}</a>
+  </h3>
+  <p>From the book by {film.author}</p>
+  <a class="text-link" href={`/featured-book-to-film/${film.slug}/`}>
+    Explore the adaptation <Arrow />
+  </a>
+</article>
