@@ -2,7 +2,7 @@
 
 **15 December 2026 · Local design preview · READY FOR REVIEW**
 
-The website is implemented and running locally. It has not been deployed. This report describes executed checks and their limits; it is not an accessibility, security, or legal certification.
+This is the original local-delivery record. The user has since authorized a public review preview, now deployed at https://jay-rtl.github.io/Carl/. See [DEPLOYMENT.md](DEPLOYMENT.md) for the current live verification. This historical report is not an accessibility, security, or legal certification.
 
 Follow-up: the sticky-header change and its scoped verification are documented in [STICKY-HEADER-AUDIT.md](STICKY-HEADER-AUDIT.md). Performance measurements below precede that CSS update.
 

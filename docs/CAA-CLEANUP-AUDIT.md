@@ -2,6 +2,8 @@
 
 **READY FOR REVIEW · Local only · Not deployed**
 
+Historical update record: the user subsequently authorized publication. The current live preview and post-deployment checks are documented in [DEPLOYMENT.md](DEPLOYMENT.md).
+
 ## 1. Implemented
 
 - Rebuilt `/caa/` around the requested reference sequence: industry-reference rail, architectural split hero, portrait portfolio panel, source/context section, and cinematic courtyard contact section.
