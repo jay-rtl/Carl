@@ -15,6 +15,7 @@
   --gold: #cbb58b;
   --line: #d8d3c7;
   --dark-line: #41423b;
+  --masthead-background: #070d14;
   --max: 1320px;
   --gutter: clamp(24px, 5vw, 88px);
   --header-height: 160px;
@@ -246,7 +247,8 @@ p + p {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--paper);
+  background: var(--masthead-background);
+  color: var(--paper);
 }
 .masthead {
   height: 105px;
@@ -267,6 +269,13 @@ p + p {
   width: 300px;
   max-width: 100%;
   height: auto;
+}
+.masthead .brand-logo {
+  width: 264px;
+  mix-blend-mode: lighten;
+}
+.masthead :focus-visible {
+  outline-color: var(--gold);
 }
 .monogram {
   width: 58px;
@@ -291,16 +300,18 @@ p + p {
   font-size: 18px;
   line-height: 1.35;
   text-align: center;
-  color: var(--muted);
+  color: #c7c9c6;
 }
 .masthead-motto em {
-  color: var(--ink);
+  color: var(--gold);
 }
 .masthead-contact {
   font-size: 11px;
 }
 .nav-shell {
   border-block: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
 }
 .primary-nav {
   display: flex;
@@ -2356,6 +2367,9 @@ p + p {
   }
   .brand-logo {
     width: clamp(180px, 56vw, 230px);
+  }
+  .masthead .brand-logo {
+    width: clamp(180px, 54vw, 220px);
   }
   .brand-type {
     font-size: 30px;
