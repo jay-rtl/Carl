@@ -1,8 +1,8 @@
 [
   {
     "mode": "mobile",
-    "fetchTime": "2026-12-14T20:22:17.889Z",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "fetchTime": "2026-12-15T21:09:48.697Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "settings": {
       "output": [
         "json",
@@ -63,31 +63,31 @@
       "skipAudits": null
     },
     "scores": {
-      "performance": 99,
+      "performance": 100,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 66
     },
     "metrics": {
       "first-contentful-paint": {
-        "value": 755.0734,
-        "display": "0.8 s"
+        "value": 945.3489,
+        "display": "0.9 s"
       },
       "largest-contentful-paint": {
-        "value": 1955.0734000000002,
-        "display": "2.0 s"
+        "value": 1920.3489,
+        "display": "1.9 s"
       },
       "total-blocking-time": {
-        "value": 26.5,
-        "display": "30 ms"
+        "value": 7,
+        "display": "10 ms"
       },
       "cumulative-layout-shift": {
         "value": 0,
         "display": "0"
       },
       "speed-index": {
-        "value": 990.9313754725466,
-        "display": "1.0 s"
+        "value": 1273.7465310132307,
+        "display": "1.3 s"
       }
     },
     "issues": [
@@ -100,7 +100,7 @@
         "id": "image-delivery-insight",
         "title": "Improve image delivery",
         "score": 0,
-        "display": "Est savings of 35 KiB"
+        "display": "Est savings of 97 KiB"
       },
       {
         "id": "network-dependency-tree-insight",
@@ -111,15 +111,15 @@
         "id": "render-blocking-insight",
         "title": "Render-blocking requests",
         "score": 0,
-        "display": "Est savings of 40 ms"
+        "display": "Est savings of 100 ms"
       }
     ],
     "warnings": []
   },
   {
     "mode": "desktop",
-    "fetchTime": "2026-12-14T20:22:24.987Z",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "fetchTime": "2026-12-15T21:09:56.118Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "settings": {
       "output": [
         "json",
@@ -187,11 +187,11 @@
     },
     "metrics": {
       "first-contentful-paint": {
-        "value": 232.1415,
+        "value": 210.62349999999998,
         "display": "0.2 s"
       },
       "largest-contentful-paint": {
-        "value": 432.283,
+        "value": 430.62350000000004,
         "display": "0.4 s"
       },
       "total-blocking-time": {
@@ -199,12 +199,12 @@
         "display": "0 ms"
       },
       "cumulative-layout-shift": {
-        "value": 0.003135272194863376,
-        "display": "0.003"
+        "value": 0.003983919488047603,
+        "display": "0.004"
       },
       "speed-index": {
-        "value": 440.1534204497607,
-        "display": "0.4 s"
+        "value": 451.17088499612566,
+        "display": "0.5 s"
       }
     },
     "issues": [
@@ -217,7 +217,7 @@
         "id": "image-delivery-insight",
         "title": "Improve image delivery",
         "score": 0,
-        "display": "Est savings of 28 KiB"
+        "display": "Est savings of 94 KiB"
       },
       {
         "id": "network-dependency-tree-insight",
