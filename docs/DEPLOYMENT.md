@@ -4,7 +4,9 @@
 
 Repository: https://github.com/jay-rtl/Carl
 
-Published application commit: `ab85222a1159c03c80916ba5cf380df5ba26d51e`.
+Latest branding update (16 December 2026): supplied logo and bold navigation are deployed at commit `9f6e37c402cb19606bb7daefea195b0ab7b212be`. See [logo update and verification](LOGO-AUDIT.md).
+
+Initial publication commit: `ab85222a1159c03c80916ba5cf380df5ba26d51e`.
 
 GitHub build and deployment both completed successfully: [workflow run](https://github.com/jay-rtl/Carl/actions/runs/49391876940). Publication was explicitly authorized by the user.
 
