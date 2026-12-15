@@ -260,6 +260,13 @@ p + p {
   align-items: center;
   gap: 13px;
   flex-shrink: 0;
+  max-width: 100%;
+}
+.brand-logo {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
 }
 .monogram {
   width: 58px;
@@ -308,6 +315,7 @@ p + p {
   align-items: center;
   min-height: 53px;
   font-size: 11px;
+  font-weight: 700;
   white-space: nowrap;
   position: relative;
 }
@@ -1270,6 +1278,7 @@ p + p {
 .footer-nav > a {
   display: block;
   font-size: 10px;
+  font-weight: 700;
   color: #b6b8ad;
   min-height: 31px;
 }
@@ -2345,6 +2354,9 @@ p + p {
   .masthead {
     height: 87px;
   }
+  .brand-logo {
+    width: clamp(180px, 56vw, 230px);
+  }
   .brand-type {
     font-size: 30px;
   }
@@ -2367,6 +2379,7 @@ p + p {
     background: transparent;
     padding: 0;
     font-size: 11px;
+    font-weight: 700;
   }
   .menu-lines {
     width: 22px;

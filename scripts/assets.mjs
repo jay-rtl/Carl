@@ -14,6 +14,11 @@ const images = {
   city: 'photo-1477959858617-67f85cf4f1df',
 };
 await fs.mkdir('public/images', { recursive: true });
+await sharp('C:/Users/it/Downloads/Carl Perez Literary Agent Logo.png')
+  .resize({ width: 900, withoutEnlargement: true })
+  .webp({ quality: 90 })
+  .toFile('public/images/carl-perez-logo.webp');
+console.log('Optimized client-supplied logo');
 for (const [name, path] of Object.entries({
   portrait: 'C:/Users/it/Downloads/Warm Professional Office Headshot.png',
   event: 'C:/Users/it/Downloads/ChatGPT Image Dec 14, 2026, 01_38_00 PM.png',
@@ -43,6 +48,13 @@ await fs.writeFile(
   JSON.stringify(
     {
       license: 'https://unsplash.com/license',
+      clientAssets: [
+        {
+          local: '/images/carl-perez-logo.webp',
+          source: 'Client-supplied Carl Perez Literary Agent Logo.png',
+          usage: 'Header and footer branding; original proportions and artwork preserved.',
+        },
+      ],
       note: 'Editorial stock atmosphere. No image implies Carl Perez attended an event or represents a depicted person. Book cover designs are original typographic interpretations of classic titles, not publisher jackets. Film imagery is atmospheric stock photography, not film stills.',
       images: Object.entries(images).map(([name, id]) => ({
         local: `/images/${name}-2000.webp`,

@@ -1,6 +1,6 @@
 ---
 import { navigation } from '../data/site';
-import Monogram from './Monogram.astro';
+import BrandLogo from './BrandLogo.astro';
 import Arrow from './Arrow.astro';
 import { pagePath } from '../utils/site-url';
 const path = pagePath(Astro.url.pathname);
@@ -12,10 +12,7 @@ const path = pagePath(Astro.url.pathname);
 <header class="site-header">
   <div class="masthead wrap">
     <a href="/" class="brand">
-      <Monogram />
-      <span class="brand-type">
-        Carl Perez<span>INDEPENDENT LITERARY AGENT</span>
-      </span>
+      <BrandLogo />
     </a>
     <p class="masthead-motto">
       Great stories deserve

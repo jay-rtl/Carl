@@ -60,5 +60,12 @@
       "usage": "Closing courtyard scene matching the client-requested CAA reference.",
       "rights": "Reused at the client’s explicit request. Publication rights have not been independently verified; confirm before deployment."
     }
+  ],
+  "clientAssets": [
+    {
+      "local": "/images/carl-perez-logo.webp",
+      "source": "Client-supplied Carl Perez Literary Agent Logo.png",
+      "usage": "Header and footer branding; original proportions and artwork preserved."
+    }
   ]
 }

@@ -9,7 +9,9 @@ test('all rendered pages use Carl Perez branding without development notices', a
     expect(text, route).not.toMatch(
       /\b(?:Elijah|Wolfson|design preview|demo copy|demo editorial|pending client|client approval|placeholder address|client-configured|before launch|local preview|client review)\b/i,
     );
-    await expect(page.locator('.site-header .brand')).toContainText('Carl Perez');
+    await expect(page.locator('.site-header .brand')).toHaveAccessibleName(
+      'Carl Perez — Independent Literary Agent',
+    );
     await expect(page.locator('.preview-note,.demo-label,.demo-callout')).toHaveCount(0);
     expect(await page.title()).toContain('Carl Perez');
   }
