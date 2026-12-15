@@ -325,7 +325,7 @@ p + p {
   gap: 16px;
   align-items: center;
   min-height: 53px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
   position: relative;
@@ -2085,10 +2085,10 @@ p + p {
     display: none;
   }
   .primary-nav {
-    gap: 12px;
+    gap: 6px;
   }
   .primary-nav > a {
-    font-size: 10px;
+    font-size: 11px;
   }
   .primary-nav > a:last-child {
     margin-left: 0;
@@ -2392,7 +2392,7 @@ p + p {
     border: 0;
     background: transparent;
     padding: 0;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
   }
   .menu-lines {
@@ -2415,7 +2415,7 @@ p + p {
   }
   .primary-nav > a {
     min-height: 43px;
-    font-size: 12px;
+    font-size: 14px;
   }
   .primary-nav > a:after {
     bottom: 5px;

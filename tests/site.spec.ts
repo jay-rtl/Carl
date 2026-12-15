@@ -275,10 +275,11 @@ test('responsive breakpoints keep navigation and page content inside the viewpor
             requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
           ),
       );
-      expect(
-        await page.evaluate(() => document.documentElement.scrollWidth),
-        `${route} @ ${width}`,
-      ).toBeLessThanOrEqual(width);
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollWidth), {
+          message: `${route} @ ${width}`,
+        })
+        .toBeLessThanOrEqual(width);
     }
   }
 });

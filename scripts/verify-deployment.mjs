@@ -125,11 +125,11 @@ try {
       await page.evaluate(
         () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
       );
-      assert.equal(
-        await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),
-        false,
-        `${route}: overflow ${width}`,
-      );
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.scrollWidth > innerWidth), {
+          message: `${route}: overflow ${width}`,
+        })
+        .toBe(false);
     }
     await page.setViewportSize({ width: 1440, height: 1000 });
   }
