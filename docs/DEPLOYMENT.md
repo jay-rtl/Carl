@@ -4,7 +4,7 @@
 
 Repository: https://github.com/jay-rtl/Carl
 
-Latest branding update (16 December 2026): the logo is integrated into a dark masthead above bold ivory navigation, deployed at commit `8ed185950955ec606c3beb99ef9066a5d9855654`. See [masthead refinement and verification](MASTHEAD-AUDIT.md). The [initial logo update audit](LOGO-AUDIT.md) records the preceding version.
+Latest update (16 December 2026): larger bold navigation text is deployed at commit `188d39c7f30e8755794b1e0fe4cfd8c5248edf6e`. See [navigation font verification](NAV-FONT-AUDIT.md). The [masthead refinement](MASTHEAD-AUDIT.md) and [initial logo update audit](LOGO-AUDIT.md) record preceding versions.
 
 Initial publication commit: `ab85222a1159c03c80916ba5cf380df5ba26d51e`.
 

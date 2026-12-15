@@ -1,7 +1,7 @@
 [
   {
     "mode": "mobile",
-    "fetchTime": "2026-12-15T21:09:48.697Z",
+    "fetchTime": "2026-12-15T21:38:34.676Z",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "settings": {
       "output": [
@@ -70,15 +70,15 @@
     },
     "metrics": {
       "first-contentful-paint": {
-        "value": 945.3489,
-        "display": "0.9 s"
+        "value": 762.8624,
+        "display": "0.8 s"
       },
       "largest-contentful-paint": {
-        "value": 1920.3489,
-        "display": "1.9 s"
+        "value": 1587.8624,
+        "display": "1.6 s"
       },
       "total-blocking-time": {
-        "value": 7,
+        "value": 9,
         "display": "10 ms"
       },
       "cumulative-layout-shift": {
@@ -86,8 +86,8 @@
         "display": "0"
       },
       "speed-index": {
-        "value": 1273.7465310132307,
-        "display": "1.3 s"
+        "value": 1375.9634859594125,
+        "display": "1.4 s"
       }
     },
     "issues": [
@@ -110,15 +110,14 @@
       {
         "id": "render-blocking-insight",
         "title": "Render-blocking requests",
-        "score": 0,
-        "display": "Est savings of 100 ms"
+        "score": 0.5
       }
     ],
     "warnings": []
   },
   {
     "mode": "desktop",
-    "fetchTime": "2026-12-15T21:09:56.118Z",
+    "fetchTime": "2026-12-15T21:38:41.937Z",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "settings": {
       "output": [
@@ -187,11 +186,11 @@
     },
     "metrics": {
       "first-contentful-paint": {
-        "value": 210.62349999999998,
+        "value": 221.95190000000002,
         "display": "0.2 s"
       },
       "largest-contentful-paint": {
-        "value": 430.62350000000004,
+        "value": 381.9519,
         "display": "0.4 s"
       },
       "total-blocking-time": {
@@ -199,12 +198,12 @@
         "display": "0 ms"
       },
       "cumulative-layout-shift": {
-        "value": 0.003983919488047603,
-        "display": "0.004"
+        "value": 0.002469899276700523,
+        "display": "0.002"
       },
       "speed-index": {
-        "value": 451.17088499612566,
-        "display": "0.5 s"
+        "value": 391.31038671468275,
+        "display": "0.4 s"
       }
     },
     "issues": [
@@ -227,7 +226,8 @@
       {
         "id": "render-blocking-insight",
         "title": "Render-blocking requests",
-        "score": 0.5
+        "score": 0.5,
+        "display": "Est savings of 10 ms"
       }
     ],
     "warnings": []
