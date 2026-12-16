@@ -1,6 +1,6 @@
 # Carl Perez — Independent Literary Agent
 
-An original, multi-page editorial website built with Astro, TypeScript, Tailwind CSS, GSAP, and ScrollTrigger. Supports local review and a GitHub Pages preview. Current publication status is recorded in `docs/DEPLOYMENT.md`.
+An original, multi-page editorial website built with Astro, TypeScript, Tailwind CSS, GSAP, and ScrollTrigger. The approved review site is live at **https://carlperez.independentliteraryagent.net/**. Current custom-domain publication status is recorded in `docs/HOSTINGER-DEPLOYMENT.md`; `docs/DEPLOYMENT.md` records the separate GitHub Pages preview.
 
 ## Local review
 
@@ -127,4 +127,4 @@ The original delivery report is **[docs/AUDIT.md](docs/AUDIT.md)**. The current 
 
 ## Launch gate
 
-The user has authorized the GitHub Pages review preview. This remains a review site: the inquiry form sends no email and indexing is disabled. Before a separately approved indexed business launch, confirm the real contact/submission process, service details, image/event claims, and production privacy arrangements. See the current deployment report for executed checks and remaining limits.
+The user has authorized both the GitHub Pages preview and publication of the custom-domain review site. These remain review sites: the inquiry form sends no email and indexing is disabled. Before a separately approved indexed business launch, confirm the real contact/submission process, service details, image/event claims, and production privacy arrangements. See the current deployment report for executed checks and remaining limits.

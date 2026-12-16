@@ -64,6 +64,8 @@ async function walk(directory) {
 const files = await walk(artifact);
 const htmlFiles = files.filter((file) => file.endsWith('.html'));
 const errors = [];
+const hostingBrowserChecks = [];
+const responseChecks = [];
 let localReferences = 0;
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 try {
@@ -111,15 +113,42 @@ try {
   const page = await context.newPage();
   page.on('pageerror', (error) => errors.push(String(error)));
   page.on('console', (message) => {
-    if (message.type() === 'error') errors.push(message.text());
+    // HTTP failures are checked below with their response URL and status.
+    if (message.type() === 'error' && !message.text().startsWith('Failed to load resource:'))
+      errors.push(message.text());
   });
   page.on('response', (response) => {
-    if (response.status() >= 400 && response.url().startsWith(new URL(target).origin))
-      errors.push(`${response.status()} ${response.url()}`);
+    if (response.status() < 400 || !response.url().startsWith(new URL(target).origin)) return;
+    responseChecks.push(
+      (async () => {
+        if (response.status() === 403 && response.request().isNavigationRequest()) {
+          const html = await response.text().catch(() => '');
+          if (
+            response.headers().server === 'hcdn' &&
+            /Checking your browser before accessing/.test(html)
+          ) {
+            hostingBrowserChecks.push({ url: response.url(), status: 403 });
+            return;
+          }
+        }
+        errors.push(`${response.status()} ${response.url()}`);
+      })(),
+    );
   });
-  for (const route of ['', 'caa/', 'books/', 'featured-book-to-film/', 'contact/']) {
-    await page.goto(new URL(route, target).href, { waitUntil: 'networkidle' });
+  async function waitForSite() {
+    // A hosting browser check can navigate after the original networkidle event.
+    // Wait for the real document and its stylesheet before measuring its layout.
+    await expect(page).toHaveTitle(/Carl Perez/, { timeout: 45000 });
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('.site-header')).toHaveCSS('position', 'sticky');
     await page.evaluate(() => document.fonts.ready);
+  }
+  async function openSite(url) {
+    await page.goto(url, { waitUntil: 'networkidle' });
+    await waitForSite();
+  }
+  for (const route of ['', 'caa/', 'books/', 'featured-book-to-film/', 'contact/']) {
+    await openSite(new URL(route, target).href);
     await expect(page.locator('main h1')).toBeVisible();
     const axe = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
@@ -142,12 +171,13 @@ try {
     }
     await page.setViewportSize({ width: 1440, height: 1000 });
   }
-  await page.goto(new URL('featured-book-to-film/', target).href);
+  await openSite(new URL('featured-book-to-film/', target).href);
   await page.getByRole('searchbox').fill('Dune');
   await expect(page.locator('.film-card:visible')).toHaveCount(1);
   await page.locator('.film-card:visible h3 a').click();
+  await waitForSite();
   await expect(page.locator('main h1')).toHaveText('Dune');
-  await page.goto(new URL('contact/', target).href);
+  await openSite(new URL('contact/', target).href);
   const posts = [];
   page.on('request', (request) => {
     if (request.method() !== 'GET') posts.push(request.url());
@@ -160,13 +190,13 @@ try {
   await expect(page.locator('#inquiry-preview')).toBeVisible();
   assert.deepEqual(posts, []);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(new URL('caa/', target).href);
+  await openSite(new URL('caa/', target).href);
   await page.getByRole('button', { name: 'Menu' }).click();
   await expect(page.locator('#primary-nav')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded', 'false');
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto(target, { waitUntil: 'networkidle' });
+  await openSite(target);
   await page.screenshot({ path: path.join(reportDirectory, 'live-desktop.png') });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: path.join(reportDirectory, 'live-mobile.png') });
@@ -175,6 +205,7 @@ try {
     await (await fetch(new URL('robots.txt', target))).text(),
     indexable ? /Allow: \/\nSitemap: https:\/\// : /Disallow: \//,
   );
+  await Promise.all(responseChecks);
   assert.deepEqual(errors, []);
   const report = {
     target,
@@ -188,6 +219,7 @@ try {
     custom404: 'PASS',
     indexingPolicy: indexable ? 'indexable' : 'noindex',
     runtimeErrors: errors,
+    hostingBrowserChecks,
     checkedAt: new Date().toISOString(),
   };
   await fs.writeFile(

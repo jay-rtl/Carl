@@ -1,5 +1,7 @@
 # GitHub Pages deployment — 15 December 2026
 
+The primary review site is now **https://carlperez.independentliteraryagent.net/**, published with approval on 17 December 2026. See [custom-domain deployment and verification](HOSTINGER-DEPLOYMENT.md). This document records the separate GitHub Pages preview.
+
 **Live preview: https://jay-rtl.github.io/Carl/**
 
 Repository: https://github.com/jay-rtl/Carl
