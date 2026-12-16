@@ -5,8 +5,12 @@ import assert from 'node:assert/strict';
 import { chromium, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const artifact = path.resolve('.deploy/dist');
-const publicRoot = 'https://jay-rtl.github.io/Carl/';
+const artifact = path.resolve(process.env.DEPLOY_VERIFY_ROOT || '.deploy/dist');
+const publicRoot = process.env.DEPLOY_VERIFY_SITE || 'https://jay-rtl.github.io/Carl/';
+const mountPath = new URL(publicRoot).pathname.replace(/\/?$/, '/');
+const indexable = process.env.DEPLOY_VERIFY_INDEXABLE === 'true';
+const reportDirectory = path.resolve(process.env.DEPLOY_VERIFY_REPORT_DIR || '.deploy');
+await fs.mkdir(reportDirectory, { recursive: true });
 let target = process.argv[2] || publicRoot;
 let server;
 if (target === '--local') {
@@ -23,12 +27,12 @@ if (target === '--local') {
   };
   server = http.createServer(async (request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-    if (!pathname.startsWith('/Carl/')) {
+    if (!pathname.startsWith(mountPath)) {
       response.writeHead(404);
       response.end();
       return;
     }
-    let file = path.resolve(artifact, pathname.slice('/Carl/'.length));
+    let file = path.resolve(artifact, pathname.slice(mountPath.length));
     if (file !== artifact && !file.startsWith(artifact + path.sep)) {
       response.writeHead(403);
       response.end();
@@ -44,7 +48,7 @@ if (target === '--local') {
     }
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  target = `http://127.0.0.1:${server.address().port}/Carl/`;
+  target = `http://127.0.0.1:${server.address().port}${mountPath}`;
 }
 async function walk(directory) {
   return (
@@ -71,7 +75,12 @@ try {
     const response = await fetch(new URL(route, target));
     assert.equal(response.status, 200, route);
     const html = await response.text();
-    assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
+    assert.ok(
+      html.includes(
+        `name="robots" content="${indexable && route !== '404.html' ? 'index, follow' : 'noindex, nofollow'}"`,
+      ),
+      `Robots policy: ${route}`,
+    );
     assert.doesNotMatch(html, /Elijah|Wolfson|design preview|demo copy|pending client/i);
     if (route !== '404.html')
       assert.ok(
@@ -85,8 +94,8 @@ try {
           : [value];
       for (const url of urls) {
         if (!url.startsWith('/') || url.startsWith('//')) continue;
-        assert.ok(url.startsWith('/Carl/'), `${route}: unprefixed ${url}`);
-        const pathname = url.split(/[?#]/)[0].slice('/Carl/'.length);
+        assert.ok(url.startsWith(mountPath), `${route}: unprefixed ${url}`);
+        const pathname = url.split(/[?#]/)[0].slice(mountPath.length);
         let destination = path.join(artifact, pathname);
         if ((await fs.stat(destination)).isDirectory())
           destination = path.join(destination, 'index.html');
@@ -158,11 +167,14 @@ try {
   await expect(page.locator('.menu-toggle')).toHaveAttribute('aria-expanded', 'false');
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(target, { waitUntil: 'networkidle' });
-  await page.screenshot({ path: '.deploy/live-desktop.png' });
+  await page.screenshot({ path: path.join(reportDirectory, 'live-desktop.png') });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.screenshot({ path: '.deploy/live-mobile.png' });
+  await page.screenshot({ path: path.join(reportDirectory, 'live-mobile.png') });
   assert.equal((await fetch(new URL('a-missing-chapter/', target))).status, 404);
-  assert.match(await (await fetch(new URL('robots.txt', target))).text(), /Disallow: \//);
+  assert.match(
+    await (await fetch(new URL('robots.txt', target))).text(),
+    indexable ? /Allow: \/\nSitemap: https:\/\// : /Disallow: \//,
+  );
   assert.deepEqual(errors, []);
   const report = {
     target,
@@ -174,14 +186,15 @@ try {
     inquiryDraft: 'PASS',
     mobileMenu: 'PASS',
     custom404: 'PASS',
-    noindex: 'PASS',
+    indexingPolicy: indexable ? 'indexable' : 'noindex',
     runtimeErrors: errors,
     checkedAt: new Date().toISOString(),
   };
   await fs.writeFile(
-    target.startsWith('http://127.')
-      ? '.deploy/local-verification.json'
-      : '.deploy/live-verification.json',
+    path.join(
+      reportDirectory,
+      target.startsWith('http://127.') ? 'local-verification.json' : 'live-verification.json',
+    ),
     JSON.stringify(report, null, 2),
   );
   console.log(JSON.stringify(report));

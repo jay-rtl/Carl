@@ -85,6 +85,25 @@ node scripts/verify-deployment.mjs --local
 
 `node scripts/verify-deployment.mjs` checks the live preview against that artifact: all HTML routes, metadata, mounted asset paths, representative accessibility/responsiveness, film search, local inquiry drafting, mobile navigation, and 404 handling. Deployment artifacts and generated browser screenshots stay out of Git. GitHub authentication comes from the existing credential manager and is never written into source.
 
+## Custom-domain hosting
+
+Target: **https://carlperez.independentliteraryagent.net/**. Preparation/publication status and executed checks are recorded in [docs/HOSTINGER-DEPLOYMENT.md](docs/HOSTINGER-DEPLOYMENT.md).
+
+```powershell
+npm run check
+node scripts/build-hostinger.mjs
+$env:DEPLOY_VERIFY_ROOT = '.deploy/hostinger/site'
+$env:DEPLOY_VERIFY_SITE = 'https://carlperez.independentliteraryagent.net/'
+$env:DEPLOY_VERIFY_REPORT_DIR = '.deploy/hostinger'
+node scripts/verify-deployment.mjs --local
+```
+
+The prepared static files, ZIP, per-file SHA-256 manifest and release metadata are in ignored `.deploy/hostinger/`. The ZIP contains the **contents** of the document root, including its `.htaccess`; it contains no server runtime, source files, keys or environment configuration. The optional `--indexable` build flag requires a separate explicit launch decision. Without that flag, review indexing remains disabled.
+
+Keep SSH credentials and private keys outside source control. Back up and verify the exact subdomain document root before promotion; do not change the parent WordPress site's configuration. Private staging, backup metadata and guarded promotion/rollback commands are recorded separately from the public source. A local static-server check does not validate the hosting server's `.htaccess`; check actual HTTP behavior after promotion.
+
+Unset the three `DEPLOY_VERIFY_*` variables after custom-domain checks to restore the verifier's normal GitHub Pages defaults. Other verifier options are `DEPLOY_VERIFY_INDEXABLE=true` for an explicitly indexable build, and `HOSTINGER_RELEASE_DIR` for an alternate private build directory inside `.deploy/`.
+
 ## Verification
 
 ```powershell
